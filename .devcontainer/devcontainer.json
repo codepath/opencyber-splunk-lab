@@ -1,0 +1,46 @@
+// GitHub Codespaces setup for the Splunk Lab.
+// This file only affects Codespaces and other dev container tools.
+// It does not change how the lab runs with Docker on your own computer.
+{
+  "name": "Splunk Lab",
+
+  // Ubuntu 24.04 base image, pinned to an exact release.
+  "image": "mcr.microsoft.com/devcontainers/base:3.0.9-ubuntu24.04",
+
+  // Docker inside the Codespace, so the lab image runs the same way it does locally.
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4.1.3": {}
+  },
+
+  // The default Codespaces machine. Splunk needs the 8 GB of memory.
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+
+  // Download the lab image once, when the Codespace is created.
+  "postCreateCommand": "docker pull --platform linux/amd64 ghcr.io/codepath/opencyber-splunk-lab:latest || true",
+
+  // Show the start instructions each time you open the Codespace.
+  "postAttachCommand": "bash .devcontainer/start-lab.sh --info",
+
+  // Splunk Web. The port stays private: only the signed-in owner of the Codespace can open it.
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Splunk Web",
+      "protocol": "http",
+      "onAutoForward": "silent"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+
+  "customizations": {
+    "codespaces": {
+      "openFiles": [".devcontainer/README.md"]
+    }
+  }
+}
